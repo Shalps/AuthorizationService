@@ -1,5 +1,6 @@
 package ru.netology.authorizationservice.service;
 
+import ru.netology.authorizationservice.Entities.User;
 import ru.netology.authorizationservice.Exception.InvalidCredentials;
 import ru.netology.authorizationservice.Exception.UnauthorizedUser;
 import lombok.AllArgsConstructor;
@@ -15,11 +16,11 @@ public class AuthorizationService {
 
 
 
-    public List<Authorities> getAuthorities(String user, String password) {
-        if (isEmpty(user) || isEmpty(password)) {
+    public List<Authorities> getAuthorities(User user) {
+        if (isEmpty(user.getName()) || isEmpty(user.getPassword())) {
             throw new InvalidCredentials("User name or password is empty");
         }
-        List<Authorities> userAuthorities = userRepository.getUserAuthorities(user, password);
+        List<Authorities> userAuthorities = userRepository.getUserAuthorities(user);
         if (isEmpty(userAuthorities)) {
             throw new UnauthorizedUser("Unknown user " + user);
         }
