@@ -1,0 +1,15 @@
+GET localhost:8080/authorize?user=&password=123admin
+
+Accept: application/json
+
+
+
+###
+GET localhost:8080/authorize?user=admn&password=123admin
+
+Accept: application/json
+
+###
+GET localhost:8080/authorize?user=admin&password=123admin
+
+Accept: application/json
